@@ -64,7 +64,7 @@ const URL_API = "https://api.open-meteo.com/v1/forecast?latitude=56.00&longitude
 const $ = id => document.getElementById(id);
 const zahl = (x, n = 1) => x.toLocaleString("de-DE", { maximumFractionDigits: n });
 const richtung = grad => ["Nord","Nordost","Ost","Südost","Süd","Südwest","West","Nordwest"][Math.round(grad / 45) % 8];
-
+ 
 function wetter(code, tag) {
   if (code === 0) return tag ? ["☀️","Klarer Himmel"] : ["🌙","Klare Nacht"];
   if (code <= 2) return tag ? ["⛅","Leicht bewölkt"] : ["☁️","Leicht bewölkt"];
@@ -77,7 +77,7 @@ function wetter(code, tag) {
   if (code <= 86) return ["🌨️","Schneeschauer"];
   return ["⛈️","Gewitter"];
 }
-
+ 
 async function laden() {
   $("lage").textContent = "Wetterdaten werden geladen …";
   try {
@@ -106,3 +106,4 @@ laden();
 </script>
 </body>
 </html>
+ 
