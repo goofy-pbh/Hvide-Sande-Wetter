@@ -4,62 +4,101 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wetter in Hvide Sande</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#dde9ee; --ink:#12323f; --soft:#4d6b77; --line:#9fbac5; --accent:#b5362b; color-scheme: light dark; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#0f252e; --ink:#e4f0f4; --soft:#9fbac5; --line:#345662; --accent:#ff7a6b; } }
-  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Trebuchet MS", "Segoe UI", sans-serif; line-height:1.5; }
-  main { max-width:30rem; margin:0 auto; padding:3rem 1.25rem; }
-  h1 { font-size:1.6rem; margin:0; }
-  .temp { font-size:6rem; font-weight:700; line-height:1.1; margin:1.5rem 0 0; }
-  .wind { font-size:1.5rem; color:var(--accent); margin:.25rem 0 1.5rem; }
-  dl { margin:0; }
-  dl div { display:flex; justify-content:space-between; padding:.6rem 0; border-top:1px solid var(--line); }
-  dd { margin:0; font-weight:700; }
-  p.meta { color:var(--soft); font-size:.9rem; }
-  button { font:inherit; padding:.5rem 1rem; border:2px solid var(--ink); background:none; color:var(--ink); border-radius:4px; cursor:pointer; }
-  a { color:inherit; }
+  :root { --rot:#c8102e; --meer:#0b5d7a; --ink:#123347; --sand:#f6dfa4; color-scheme: light; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:flex; flex-direction:column; color:var(--ink); line-height:1.4;
+         font-family:Fredoka, "Trebuchet MS", sans-serif; background:linear-gradient(#7fc8ee, #d9f1fb 70%); }
+  header { background:linear-gradient(90deg, transparent 0 56px, #fff 56px 72px, transparent 72px),
+             linear-gradient(transparent 0 42px, #fff 42px 58px, transparent 58px), var(--rot);
+           height:100px; display:flex; align-items:center; padding-left:96px; }
+  h1 { margin:0; font-size:1.5rem; background:#fff; color:var(--rot); padding:.2rem .8rem; border-radius:8px; }
+  main { width:100%; max-width:32rem; margin:0 auto; padding:1.5rem 1rem; flex:1; text-align:center; }
+  .icon { font-size:6rem; line-height:1.2; }
+  .temp { font-size:5rem; font-weight:600; margin:0; line-height:1.1; }
+  .lage { font-size:1.4rem; margin:.2rem 0 1.2rem; }
+  .kacheln { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; }
+  .kacheln div { padding:.9rem .5rem; border-radius:16px; font-size:1rem; color:#fff; }
+  .kacheln strong { display:block; font-size:1.5rem; }
+  .a { background:var(--rot); } .b { background:var(--meer); } .c { background:#2f7d4f; } .d { background:#a85a00; }
+  .wind { grid-column:1 / -1; background:#fff; color:var(--ink) !important; border:3px solid var(--meer); }
+  button { font:600 1.1rem Fredoka, sans-serif; margin-top:1rem; padding:.7rem 1.4rem; border:0; border-radius:99px;
+           background:var(--rot); color:#fff; cursor:pointer; }
+  .klein { font-size:.85rem; } a { color:inherit; }
+  .haeuser { display:flex; justify-content:center; align-items:flex-end; gap:6px; padding-top:30px; overflow:hidden; }
+  .haeuser i { width:48px; height:var(--h); background:var(--f); position:relative; flex:none; }
+  .haeuser i::before { content:""; position:absolute; bottom:100%; left:0; border:24px solid transparent; border-top:0; border-bottom:24px solid #7a2e22; }
+  .haeuser i::after { content:""; position:absolute; top:12px; left:14px; width:20px; height:18px; background:#fff; }
+  .strand { background:var(--sand); text-align:center; font-size:1.8rem; padding:.4rem; }
+  .see { background:var(--meer); text-align:center; font-size:1.8rem; padding:.6rem; }
 </style>
 </head>
 <body>
+<header><h1>Hej fra Hvide Sande!</h1></header>
 <main>
-  <h1>Wetter in Hvide Sande</h1>
+  <div class="icon" id="icon" aria-hidden="true">⏳</div>
   <p class="temp" id="temp">–</p>
-  <p class="wind" id="wind" aria-live="polite">Wetterdaten werden geladen …</p>
-  <dl>
-    <div><dt>Gefühlt</dt><dd id="feel">–</dd></div>
-    <div><dt>Böen</dt><dd id="gust">–</dd></div>
-    <div><dt>Niederschlag</dt><dd id="rain">–</dd></div>
-    <div><dt>Luftfeuchte</dt><dd id="hum">–</dd></div>
-  </dl>
-  <p class="meta" id="time"></p>
-  <button id="reload">Neu laden</button>
-  <p class="meta">Wetterdaten: <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0), Modellwerte</p>
+  <p class="lage" id="lage" aria-live="polite">Wetterdaten werden geladen …</p>
+  <div class="kacheln">
+    <div class="wind">💨 Wind<strong id="wind">–</strong></div>
+    <div class="a">🧣 Gefühlt<strong id="feel">–</strong></div>
+    <div class="b">🌬️ Böen<strong id="gust">–</strong></div>
+    <div class="c">☔ Niederschlag<strong id="rain">–</strong></div>
+    <div class="d">💧 Luftfeuchte<strong id="hum">–</strong></div>
+  </div>
+  <p id="time"></p>
+  <button id="reload">🔄 Neu laden</button>
+  <p class="klein">Wetterdaten: <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0), Modellwerte</p>
 </main>
+<div class="haeuser" aria-hidden="true">
+  <i style="--h:60px;--f:#c8102e"></i><i style="--h:80px;--f:#f2b51d"></i><i style="--h:55px;--f:#1f7a9c"></i>
+  <i style="--h:72px;--f:#2f7d4f"></i><i style="--h:62px;--f:#e56b2e"></i><i style="--h:84px;--f:#c8102e"></i>
+</div>
+<div class="strand" aria-hidden="true">🌾 🐚 🌾 🦀 🌾</div>
+<div class="see" aria-hidden="true">🌊 ⛵ 🌊 🐟 🌊</div>
 <script>
 const URL_API = "https://api.open-meteo.com/v1/forecast?latitude=56.00&longitude=8.13" +
-  "&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,wind_speed_10m,wind_direction_10m,wind_gusts_10m" +
+  "&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,is_day,wind_speed_10m,wind_direction_10m,wind_gusts_10m" +
   "&wind_speed_unit=ms&timezone=Europe%2FCopenhagen";
 const $ = id => document.getElementById(id);
 const zahl = (x, n = 1) => x.toLocaleString("de-DE", { maximumFractionDigits: n });
 const richtung = grad => ["Nord","Nordost","Ost","Südost","Süd","Südwest","West","Nordwest"][Math.round(grad / 45) % 8];
 
+function wetter(code, tag) {
+  if (code === 0) return tag ? ["☀️","Klarer Himmel"] : ["🌙","Klare Nacht"];
+  if (code <= 2) return tag ? ["⛅","Leicht bewölkt"] : ["☁️","Leicht bewölkt"];
+  if (code === 3) return ["☁️","Bedeckt"];
+  if (code <= 48) return ["🌫️","Nebel"];
+  if (code <= 57) return ["🌦️","Nieselregen"];
+  if (code <= 67) return ["🌧️","Regen"];
+  if (code <= 77) return ["❄️","Schnee"];
+  if (code <= 82) return ["🌦️","Regenschauer"];
+  if (code <= 86) return ["🌨️","Schneeschauer"];
+  return ["⛈️","Gewitter"];
+}
+
 async function laden() {
-  $("wind").textContent = "Wetterdaten werden geladen …";
+  $("lage").textContent = "Wetterdaten werden geladen …";
   try {
     const res = await fetch(URL_API);
     if (!res.ok) throw new Error(res.status);
     const w = (await res.json()).current;
+    const [icon, text] = wetter(w.weather_code, w.is_day);
+    $("icon").textContent = icon;
+    $("lage").textContent = text;
     $("temp").textContent = zahl(w.temperature_2m) + " °C";
-    $("wind").textContent = "Wind aus " + richtung(w.wind_direction_10m) + " mit " + zahl(w.wind_speed_10m) + " m/s";
+    $("wind").textContent = zahl(w.wind_speed_10m) + " m/s aus " + richtung(w.wind_direction_10m);
     $("feel").textContent = zahl(w.apparent_temperature) + " °C";
     $("gust").textContent = zahl(w.wind_gusts_10m) + " m/s";
     $("rain").textContent = zahl(w.precipitation) + " mm";
     $("hum").textContent = zahl(w.relative_humidity_2m, 0) + " %";
-    $("time").textContent = "Stand: " + w.time.slice(11) + " Uhr (Ortszeit)";
+    $("time").textContent = "🕒 Stand: " + w.time.slice(11) + " Uhr (Ortszeit)";
   } catch (e) {
-    for (const id of ["temp","feel","gust","rain","hum"]) $(id).textContent = "–";
+    for (const id of ["temp","wind","feel","gust","rain","hum"]) $(id).textContent = "–";
     $("time").textContent = "";
-    $("wind").textContent = "Keine Daten erhalten. Internetverbindung prüfen und neu laden.";
+    $("icon").textContent = "⚠️";
+    $("lage").textContent = "Keine Daten erhalten. Internetverbindung prüfen und neu laden.";
   }
 }
 $("reload").addEventListener("click", laden);
